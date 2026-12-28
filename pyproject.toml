@@ -1,0 +1,26 @@
+[project]
+name = "crashproof"
+version = "0.1.0"
+description = "Kills an AI agent at every point that matters, and checks what it did twice or not at all"
+requires-python = ">=3.11"
+dependencies = ["typer>=0.15"]
+
+[project.optional-dependencies]
+frameworks = [
+    "burr", "dbos", "dbos-openai-agents", "langchain", "langgraph", "langgraph-checkpoint-sqlite",
+    "llama-index-workflows", "openai-agents", "pydantic-ai-harness[dbos]",
+]
+dev = ["pytest", "pytest-xdist", "ruff"]
+
+[project.scripts]
+crashproof = "crashproof.cli:app"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
